@@ -1,21 +1,35 @@
 #!/bin/bash
-# Run inside container: bash /work/scripts/run_e4_debug.sh
-GEM5=${GEM5:-/gem5}
+# run_e4_debug.sh - Runs Experiment 4: inspect which offset BO chooses
+# Uses --debug-flags=HWPrefetch to log prefetcher decisions to bo_debug.txt
+
+GEM5=/gem5
 SE=$GEM5/configs/deprecated/example/se.py
-OUT=${OUT:-/work/results}
-BENCH=${BENCH:-/work/bench/bench}
-mkdir -p "$OUT/debug"
+OUT=/work/results/debug
+BENCH=/work/bench/bench
 
-declare -A WL=( [seq]="seq 4 1" [stride3]="stride3 4 1" [random]="random 4 1" )
+mkdir -p "$OUT"
 
-for w in "${!WL[@]}"; do
-  echo "Running E4 debug tracking for $w with BOPPrefetcher..."
-  $GEM5/build/X86/gem5.opt \
-    --debug-flags=HWPrefetch \
-    --debug-file=bo_debug_${w}.txt \
-    --outdir="$OUT/debug/${w}_BOP" "$SE" \
-    --caches --l2cache --cpu-type=TimingSimpleCPU \
-    --l2-hwp-type=BOPPrefetcher \
-    --cmd="$BENCH" --options="${WL[$w]}" > "$OUT/debug/${w}_BOP.log" 2>&1
-  echo "Completed debug run for $w."
+# Use smaller array size (4MB, 1 pass) so trace files don't consume gigabytes of disk
+declare -A WORKLOADS=(
+    [seq]="seq 4 1"
+    [stride3]="stride3 4 1"
+    [random]="random 4 1"
+)
+
+for w in "${!WORKLOADS[@]}"; do
+    args="${WORKLOADS[$w]}"
+    echo ">>> Running debug trace for workload '$w' with Best-Offset..."
+
+    $GEM5/build/X86/gem5.opt \
+        --debug-flags=HWPrefetch \
+        --debug-file=bo_debug_${w}.txt \
+        --outdir="$OUT/${w}_BOP" \
+        "$SE" \
+        --caches --l2cache \
+        --cpu-type=TimingSimpleCPU \
+        --l2-hwp-type=BOPPrefetcher \
+        --cmd="$BENCH" \
+        --options="$args" > "$OUT/${w}_BOP.log" 2>&1
 done
+
+echo "Debug runs complete! Trace logs saved in $OUT"
