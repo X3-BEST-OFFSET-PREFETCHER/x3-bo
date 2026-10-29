@@ -1,0 +1,5 @@
+m5out/
+*.o
+*.pyc
+__pycache__/
+bench/bench
