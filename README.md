@@ -29,7 +29,6 @@ x3-bo/
 │   ├── parse_stats.py      # Parses gem5 stats.txt into CSV with speedups and prefetch metrics
 │   ├── run_e4_debug.sh     # Runs E4 with HWPrefetch debug flags to log chosen offsets
 │   ├── run_e5_sweep.sh     # Sweeps BO parameters (bad_score, rr_size) and paper-like settings
-│   ├── plot_results.py     # Generates charts for speedup, miss rates, and parameter sweeps
 │   └── my_se.py            # Patched se.py with environment variable control for BOP parameters
 ├── results/                # Raw simulation outputs (stats.txt, config.ini, logs) for all experiments
 └── report/
@@ -89,8 +88,9 @@ gcc -O2 -static -o bench/bench bench/bench.c
     bash /work/scripts/run_e5_sweep.sh
   ```
 
-### Step 3.4: Parse Results & Generate Charts
+### Step 3.4: Parse Results
 ```bash
 python3 scripts/parse_stats.py results > results/summary.csv
-python3 scripts/plot_results.py
 ```
+The resulting `results/summary.csv` can be directly imported into Google Sheets or Excel to generate clustered column charts and sensitivity curves.
+
