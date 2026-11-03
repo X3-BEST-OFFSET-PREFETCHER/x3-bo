@@ -1,0 +1,8 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.c text eol=lf
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+# Preserve simulator-generated evidence byte-for-byte, including its whitespace.
+results/historical/** -text -whitespace

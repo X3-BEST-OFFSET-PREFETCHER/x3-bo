@@ -1,96 +1,91 @@
-# X3: Best-Offset Prefetching (BO) on gem5
+# Best-Offset prefetching on gem5 — Group 24
 
-This repository contains the complete implementation, benchmark workloads, execution and analysis scripts, simulation results, and report for evaluating the **Best-Offset (BO) Hardware Prefetcher** on the gem5 architectural simulator against standard L2 hardware prefetchers (None, Tagged, Stride).
+**Course:** CS2201, Computer Organization and Architecture
+**Members:** Aditya Kumar (250101004), Aditya Mishra (250101005), Aditeya Goyal (250101003)
 
----
+**Question:** Does Best-Offset (BOP) prefetching improve a program's performance compared with no L2 prefetcher?
 
-## 1. Environment & gem5 Information
+We run three memory-access patterns with and without gem5's built-in BOP: **six simulations**. We wrote the benchmark, hardware configuration and experiment script; the prefetcher algorithm is existing gem5 code.
 
-- **gem5 Upstream Commit**: `f5c5a6e390f55dd5984977815bf9d0bd05da6945`
-- **Host OS**: Ubuntu 24.04.4 LTS (Noble Numbat), Linux Kernel 7.0.0-31-generic x86_64
-- **Docker Environment**: `ghcr.io/gem5/ubuntu-24.04_all-dependencies:latest` (tagged as `gem5`)
-- **Target Architecture**: X86 (`build/X86/gem5.opt`)
-- **CPU Model**: `TimingSimpleCPU` (timing-accurate core model essential for evaluating prefetch timeliness)
-- **Memory/Cache Hierarchy**: Classic cache hierarchy, 2-level caches (`--caches --l2cache`)
+## Files you need to understand
 
----
+| File | Purpose |
+| --- | --- |
+| bench.c | Small program that reads memory sequentially, every third cache line, or pseudorandomly |
+| config.py | Simulated CPU, L1/L2 caches, RAM, BOP selection and kernel measurement |
+| run.py | Compile the benchmark, run the six experiments and make one results table |
+| report/CS2201_C_GN24_X3.md | Short assignment report |
+| results/run/ | Generated raw evidence and summary.csv after a successful fresh run |
 
-## 2. Repository Layout
+tests/test_project.py is a development check, not part of the demonstration. archive/ preserves the previous larger project. results/historical/ contains six earlier whole-program runs; those are not new kernel-only results.
 
-```text
-x3-bo/
-├── README.md               # Build, run, and experiment guide (this document)
-├── .gitignore              # Ignores build artifacts and binaries
-├── bench/
-│   ├── bench.c             # Synthetic benchmark with seq, stride3, and random patterns
-│   └── bench               # Statically linked x86-64 binary
-├── scripts/
-│   ├── run_all.sh          # Orchestrates E2 (12 simulation runs)
-│   ├── parse_stats.py      # Parses gem5 stats.txt into CSV with speedups and prefetch metrics
-│   ├── run_e4_debug.sh     # Runs E4 with HWPrefetch debug flags to log chosen offsets
-│   ├── run_e5_sweep.sh     # Sweeps BO parameters (bad_score, rr_size) and paper-like settings
-│   └── my_se.py            # Patched se.py with environment variable control for BOP parameters
-├── results/                # Raw simulation outputs (stats.txt, config.ini, logs) for all experiments
-└── report/
-    └── REPORT.md           # Comprehensive evaluation report
-```
+## Build gem5 once (x86-64 Linux)
 
----
+Use a Linux system with gem5 build dependencies, GCC/static libc, Python 3.9+ and SCons. Windows-native GCC produces a different executable format and cannot build this simulator workload. See [gem5 build instructions](https://www.gem5.org/documentation/general_docs/building).
 
-## 3. Quick Start: How to Build & Run
-
-### Step 3.1: Build gem5 for X86
-
-Using Docker:
 ```bash
-# Start container mounting gem5 and project directory
-docker run --rm -v /path/to/gem5:/gem5 -v /path/to/x3-bo:/work gem5 \
-  bash -c "cd /gem5 && scons build/X86/gem5.opt -j $(nproc)"
-```
-
-Alternatively, if native dependencies are installed:
-```bash
+git clone https://github.com/gem5/gem5.git /path/to/gem5
+git -C /path/to/gem5 checkout f5c5a6e390f55dd5984977815bf9d0bd05da6945
 cd /path/to/gem5
-scons build/X86/gem5.opt -j $(nproc)
+scons build/X86/gem5.opt -j 4
+cd util/m5
+scons build/x86/out/libm5.a
 ```
 
-### Step 3.2: Compile the Benchmark
+Use a clean upstream checkout: this project does not modify gem5. libm5 provides the small start/end instructions used to mark the measured kernel.
+
+## Run the assignment
+
+From this project's directory on Linux:
+
 ```bash
-gcc -O2 -static -o bench/bench bench/bench.c
+python3 run.py --gem5 /path/to/gem5
 ```
 
-### Step 3.3: Run Experiments
+This compiles bench.c with gem5 measurement markers and runs:
 
-- **Experiment 1 (Smoke Test)**:
-  ```bash
-  docker run --rm -v /path/to/gem5:/gem5 -v /path/to/x3-bo:/work gem5 \
-    /gem5/build/X86/gem5.opt --outdir=/work/results/seq_none \
-    /gem5/configs/deprecated/example/se.py \
-    --caches --l2cache --cpu-type=TimingSimpleCPU \
-    --cmd=/work/bench/bench --options="seq 16 2"
-  ```
+| Pattern | No prefetcher | BOP |
+| --- | --- | --- |
+| Sequential: seq 16 2 | seq_none | seq_bop |
+| Three-line stride: stride3 16 6 | stride3_none | stride3_bop |
+| Pseudorandom: random 16 16 | random_none | random_bop |
 
-- **Experiment 2 (Full 12-Run Comparison)**:
-  ```bash
-  docker run --rm -v /path/to/gem5:/gem5 -v /path/to/x3-bo:/work gem5 \
-    bash /work/scripts/run_all.sh
-  ```
+The numbers are array size in MiB and pass count. Outputs go to results/run/. For another run, choose a new directory with `--output results/run2`; existing directories are not overwritten.
 
-- **Experiment 4 (Offset Choice Tracking)**:
-  ```bash
-  docker run --rm -v /path/to/gem5:/gem5 -v /path/to/x3-bo:/work gem5 \
-    bash /work/scripts/run_e4_debug.sh
-  ```
+The summary contains measured seconds, speedup, L2 demand misses/miss rate, issued/useful prefetches and accuracy. Speedup above 1 means faster than the same workload without BOP. Accuracy is useful/issued requests; it is NA when undefined. Miss rates and accuracy are fractions, so multiply by 100 for percentages.
 
-- **Experiment 5 (BO Parameter Study & Paper-like Configuration)**:
-  ```bash
-  docker run --rm -v /path/to/gem5:/gem5 -v /path/to/x3-bo:/work gem5 \
-    bash /work/scripts/run_e5_sweep.sh
-  ```
+Each run also keeps:
+- config.ini: what hardware gem5 actually simulated.
+- run.log: command output, measurement boundaries, checksum and success message.
+- roi_stats.txt: kernel-only statistics used for the table.
+- stats.txt and other gem5 outputs: simulator-generated files.
 
-### Step 3.4: Parse Results
+commands.txt and environment.txt record the build/run commands and tool versions. No custom instrumentation or simulator patch is required.
+
+Initialization is excluded from the measured time, but its cache and learned prefetcher state are retained. This is a warm-state comparison, not a cold-reset experiment. The runner checks that baseline and BOP produce identical checksums and that statistics match the measured interval. It stops on failed/incomplete runs.
+
+To rebuild only the table from six completed runs:
+
 ```bash
-python3 scripts/parse_stats.py results > results/summary.csv
+python3 run.py --summarize --output results/run
 ```
-The resulting `results/summary.csv` can be directly imported into Google Sheets or Excel to generate clustered column charts and sensitivity curves.
 
+The existing summary is replaced only after all six runs validate.
+
+## Report and demonstration
+
+1. Show the cache hierarchy in config.py and explain BOP in your own words.
+2. Show the three loops in bench.c.
+3. Run the command above and show the baseline/BOP results.
+4. Explain time, cache misses and prefetch accuracy; do not assume every workload benefits.
+5. Update the report with actual fresh results, then submit it as CS2201_C_GN24_X3 in the format accepted by the course form.
+
+The report includes a clearly labeled historical table while fresh kernel-only results are pending. Do not relabel historical data as new measurements. The TA demonstration and form upload must be completed separately.
+
+For local development checks:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Current host limitation: the fresh gem5 runs have not been executed on this Windows host; a built Linux gem5 environment is needed. The separate reading assignment (two-paper slides/video and YouTube submission) is not produced by this code.

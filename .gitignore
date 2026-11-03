@@ -1,11 +1,7 @@
-m5out/
+/bench
+/bench.exe
 *.o
 *.pyc
 __pycache__/
-bench/bench
-*.log
-
-# Ignore auto-generated simulation outputs (can be re-run locally via scripts)
-results/*/
-!results/plots/
-results/plots/
+/tests/.build/
+/results/run*/
