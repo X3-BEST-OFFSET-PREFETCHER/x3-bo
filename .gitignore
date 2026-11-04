@@ -1,12 +1,32 @@
+# Compiled benchmark and development output.
 /bench
 /bench.exe
 *.o
 *.pyc
 __pycache__/
 /tests/.build/
-/results/run*/
-# Local transfer packages and the unmodified lab diagnostic report.
-/lab-handoff.zip
+
+# Transfers, backups and temporary files.
+*.zip
+*.tar.gz
+/archive/
 /lab_return/
-/lab_return.tar.gz
+/LAB_AI_HANDOFF.md
 /REPORT.md
+*.tmp
+
+# Keep only the verified experiment evidence in version control.
+/results/**
+!/results/verified-lab/
+!/results/verified-lab/summary.csv
+!/results/verified-lab/commands.txt
+!/results/verified-lab/environment.txt
+!/results/verified-lab/seq_none/
+!/results/verified-lab/seq_bop/
+!/results/verified-lab/stride3_none/
+!/results/verified-lab/stride3_bop/
+!/results/verified-lab/random_none/
+!/results/verified-lab/random_bop/
+!/results/verified-lab/*/config.ini
+!/results/verified-lab/*/run.log
+!/results/verified-lab/*/roi_stats.txt

@@ -17,7 +17,7 @@ We run three memory-access patterns with and without gem5's built-in BOP: **six 
 | report/CS2201_C_GN24_X3.md | Short assignment report |
 | results/run/ | Generated raw evidence and summary.csv after a successful fresh run |
 
-tests/test_project.py is a development check, not part of the demonstration. archive/ preserves the previous larger project. results/historical/ contains six earlier whole-program runs; those are not new kernel-only results.
+tests/test_project.py contains small development checks. results/verified-lab/ contains the six completed experiments used in the report. Earlier backups and historical results have been removed from the active tree; tracked versions remain in Git history.
 
 ## Build gem5 once (x86-64 Linux)
 
@@ -58,7 +58,7 @@ Each run also keeps:
 - config.ini: what hardware gem5 actually simulated.
 - run.log: command output, measurement boundaries, checksum and success message.
 - roi_stats.txt: kernel-only statistics used for the table.
-- stats.txt and other gem5 outputs: simulator-generated files.
+- stats.txt and other gem5 outputs are also generated during a new simulation, but are not retained in the submitted evidence: roi_stats.txt is the exact measured statistics used by the table. Duplicate JSON configurations, citation files and extra outputs are excluded from Git.
 
 commands.txt and environment.txt record the build/run commands and tool versions. No custom instrumentation or simulator patch is required.
 
@@ -78,9 +78,11 @@ The existing summary is replaced only after all six runs validate.
 2. Show the three loops in bench.c.
 3. Run the command above and show the baseline/BOP results.
 4. Explain time, cache misses and prefetch accuracy; do not assume every workload benefits.
-5. Update the report with actual fresh results, then submit it as CS2201_C_GN24_X3 in the format accepted by the course form.
+5. Submit the completed report as CS2201_C_GN24_X3 in the format accepted by the course form.
 
-The report now includes verified Linux kernel-only results from results/verified-lab/. The older whole-program runs remain separately labeled in results/historical/. The TA demonstration and form upload must be completed separately.
+The report includes verified Linux kernel-only results from results/verified-lab/. It describes completed work, our code and the fact that no upstream simulator source changes were needed. The TA demonstration and official form submission remain group responsibilities; repository contents do not prove those steps have occurred. The supplied deadline is 8 November 2026, 11:59 PM (Asia/Kolkata). No report file format was specified in the announcement; export the Markdown report if the form requires another format.
+
+The separate reading assignment still requires both selected papers, slides, equal member participation, a 20–30 minute video at 720p or better in MP4/AVI/MOV, and a working Public/Unlisted YouTube link on the representative's account submitted through the form. Its filename is CS2201_R_GN24_<PaperID1>_<PaperID2>. No reading video/link or submission receipt has been verified here.
 
 For local development checks:
 

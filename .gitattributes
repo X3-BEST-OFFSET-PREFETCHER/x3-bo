@@ -5,5 +5,4 @@
 .gitignore text eol=lf
 .gitattributes text eol=lf
 # Preserve simulator-generated evidence byte-for-byte, including its whitespace.
-results/historical/** -text -whitespace
 results/verified-lab/** -text -whitespace
