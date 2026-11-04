@@ -1,0 +1,7 @@
+Build: gcc -O2 -static -Wall -Wextra -Werror -DGEM5_ROI -I /home/cs2101l/gem5-x3-lab/include /home/cs2101l/x3-bo/bench.c /home/cs2101l/gem5-x3-lab/util/m5/build/x86/out/libm5.a -o /home/cs2101l/x3-bo/bench
+/home/cs2101l/gem5-x3-lab/build/X86/gem5.opt --outdir=/home/cs2101l/x3-bo/results/run-lab/seq_none /home/cs2101l/x3-bo/config.py --cmd=/home/cs2101l/x3-bo/bench '--options=seq 16 2' --l2-hwp-type=none
+/home/cs2101l/gem5-x3-lab/build/X86/gem5.opt --outdir=/home/cs2101l/x3-bo/results/run-lab/seq_bop /home/cs2101l/x3-bo/config.py --cmd=/home/cs2101l/x3-bo/bench '--options=seq 16 2' --l2-hwp-type=bop
+/home/cs2101l/gem5-x3-lab/build/X86/gem5.opt --outdir=/home/cs2101l/x3-bo/results/run-lab/stride3_none /home/cs2101l/x3-bo/config.py --cmd=/home/cs2101l/x3-bo/bench '--options=stride3 16 6' --l2-hwp-type=none
+/home/cs2101l/gem5-x3-lab/build/X86/gem5.opt --outdir=/home/cs2101l/x3-bo/results/run-lab/stride3_bop /home/cs2101l/x3-bo/config.py --cmd=/home/cs2101l/x3-bo/bench '--options=stride3 16 6' --l2-hwp-type=bop
+/home/cs2101l/gem5-x3-lab/build/X86/gem5.opt --outdir=/home/cs2101l/x3-bo/results/run-lab/random_none /home/cs2101l/x3-bo/config.py --cmd=/home/cs2101l/x3-bo/bench '--options=random 16 16' --l2-hwp-type=none
+/home/cs2101l/gem5-x3-lab/build/X86/gem5.opt --outdir=/home/cs2101l/x3-bo/results/run-lab/random_bop /home/cs2101l/x3-bo/config.py --cmd=/home/cs2101l/x3-bo/bench '--options=random 16 16' --l2-hwp-type=bop

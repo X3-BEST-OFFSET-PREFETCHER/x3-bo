@@ -1,0 +1,7 @@
+workload,prefetcher,speedup,seconds,l2_misses,l2_miss_rate,prefetches_issued,useful_prefetches,accuracy
+seq,none,1.0,0.062031,524300,1.0,NA,NA,NA
+seq,bop,1.639,0.037848,105815,0.201821,420078,418485,0.996208
+stride3,none,1.0,0.039131,524328,1.0,NA,NA,NA
+stride3,bop,1.922,0.020356,229313,0.437346,337836,295015,0.873249
+random,none,1.0,0.403278,3669950,0.878437,NA,NA,NA
+random,bop,1.0,0.403266,3669975,0.878443,3956,472,0.119312

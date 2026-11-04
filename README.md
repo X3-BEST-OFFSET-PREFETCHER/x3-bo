@@ -80,7 +80,7 @@ The existing summary is replaced only after all six runs validate.
 4. Explain time, cache misses and prefetch accuracy; do not assume every workload benefits.
 5. Update the report with actual fresh results, then submit it as CS2201_C_GN24_X3 in the format accepted by the course form.
 
-The report includes a clearly labeled historical table while fresh kernel-only results are pending. Do not relabel historical data as new measurements. The TA demonstration and form upload must be completed separately.
+The report now includes verified Linux kernel-only results from results/verified-lab/. The older whole-program runs remain separately labeled in results/historical/. The TA demonstration and form upload must be completed separately.
 
 For local development checks:
 
@@ -88,4 +88,4 @@ For local development checks:
 python3 -m unittest discover -s tests -v
 ```
 
-Current host limitation: the fresh gem5 runs have not been executed on this Windows host; a built Linux gem5 environment is needed. The separate reading assignment (two-paper slides/video and YouTube submission) is not produced by this code.
+All six simulations completed on the Linux lab PC using gem5 25.1.0.1 at the pinned revision. The returned statistics, checksums, measurement intervals and hardware settings were independently verified here. BOP speedups were 1.639x (sequential), 1.922x (stride-three) and 1.000x (pseudorandom). To validate the saved results locally, run `python3 run.py --summarize --output results/verified-lab`. A Linux gem5 installation is still required to generate new simulations. The separate reading assignment (two-paper slides/video and YouTube submission) is not produced by this code.

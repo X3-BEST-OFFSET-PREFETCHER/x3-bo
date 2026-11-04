@@ -90,12 +90,16 @@ def simulate(gem5, output):
     if output.exists():
         raise ValueError("Output already exists; choose a new --output directory")
     bench = ROOT / "bench"
+    inc_dir = gem5 / "include" if (gem5 / "include" / "gem5" / "m5ops.h").exists() else gem5 / "util/m5/include"
     compile_cmd = ["gcc", "-O2", "-static", "-Wall", "-Wextra", "-Werror", "-DGEM5_ROI",
-                   "-I", str(gem5 / "util/m5/include"), str(ROOT / "bench.c"), str(library),
+                   "-I", str(inc_dir), str(ROOT / "bench.c"), str(library),
                    "-o", str(bench)]
     subprocess.run(compile_cmd, check=True)
     output.mkdir(parents=True)
-    version = subprocess.check_output([str(binary), "--version"], text=True)
+    try:
+        version = subprocess.check_output([str(binary), "--build-info"], text=True)
+    except subprocess.CalledProcessError:
+        version = subprocess.check_output([str(binary), "--version"], text=True)
     (output / "environment.txt").write_text(
         version + subprocess.check_output(["gcc", "--version"], text=True), encoding="utf-8")
     commands = ["Build: " + shlex.join(compile_cmd)]

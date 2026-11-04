@@ -5,3 +5,8 @@
 __pycache__/
 /tests/.build/
 /results/run*/
+# Local transfer packages and the unmodified lab diagnostic report.
+/lab-handoff.zip
+/lab_return/
+/lab_return.tar.gz
+/REPORT.md

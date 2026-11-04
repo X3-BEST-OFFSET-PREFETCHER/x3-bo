@@ -1,0 +1,24 @@
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (512 Mbytes)
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+system.remote_gdb: Listening for connections on port 7000
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Nov  8 2026 07:16:01
+gem5 started Nov  8 2026 07:23:02
+gem5 executing on cs2101l-HP-Pro-Tower-400-G9-PCI-Desktop-PC, pid 2608274
+command line: /home/cs2101l/gem5-x3-lab/build/X86/gem5.opt --outdir=/home/cs2101l/x3-bo/results/run-lab/seq_none /home/cs2101l/x3-bo/config.py --cmd=/home/cs2101l/x3-bo/bench '--options=seq 16 2' --l2-hwp-type=none
+
+src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)
+src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/syscall_emul.hh:1127: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.
+      Returning '/home/cs2101l/x3-bo/bench'
+src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)
+ROI_BEGIN tick=31527245500
+ROI_END tick=93557801000
+checksum=4398044413952
+BENCHMARK_OK

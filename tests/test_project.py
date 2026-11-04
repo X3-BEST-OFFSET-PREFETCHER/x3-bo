@@ -105,12 +105,17 @@ class ResultTests(unittest.TestCase):
             path = gem5 / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("fixture")
+        header = gem5 / "include/gem5/m5ops.h"
+        header.parent.mkdir(parents=True)
+        header.write_text("fixture")
         output = self.output / "new-run"
-        with patch.object(run.subprocess, "check_output", return_value="test version"), \
+        with patch.object(run.subprocess, "check_output", return_value="test version") as query, \
              patch.object(run.subprocess, "run", side_effect=[None, subprocess.CalledProcessError(1, "gem5")]) as execute:
             with self.assertRaises(subprocess.CalledProcessError):
                 run.simulate(gem5, output)
         self.assertEqual(execute.call_count, 2)  # Build, then first simulator run only.
+        self.assertIn(str(gem5 / "include"), execute.call_args_list[0].args[0])
+        self.assertEqual(query.call_args_list[0].args[0][-1], "--build-info")
         self.assertFalse((output / "summary.csv").exists())
 
 class BenchmarkTests(unittest.TestCase):
