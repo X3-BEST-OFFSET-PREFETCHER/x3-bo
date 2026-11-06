@@ -13,6 +13,7 @@ __pycache__/
 /lab_return/
 /LAB_AI_HANDOFF.md
 /REPORT.md
+/GUIDE.md
 *.tmp
 
 # Keep only the verified experiment evidence in version control.
