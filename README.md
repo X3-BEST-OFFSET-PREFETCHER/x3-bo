@@ -19,6 +19,8 @@ We run three memory-access patterns with and without gem5's built-in BOP: **six 
 
 tests/test_project.py contains small development checks. results/verified-lab/ contains the six completed experiments used in the report. Earlier backups and historical results have been removed from the active tree; tracked versions remain in Git history.
 
+For the paper concepts, every source line, result calculations, troubleshooting, viva questions and proposed team preparation roles, read [GUIDE.md](GUIDE.md).
+
 ## Build gem5 once (x86-64 Linux)
 
 Use a Linux system with gem5 build dependencies, GCC/static libc, Python 3.9+ and SCons. Windows-native GCC produces a different executable format and cannot build this simulator workload. See [gem5 build instructions](https://www.gem5.org/documentation/general_docs/building).
