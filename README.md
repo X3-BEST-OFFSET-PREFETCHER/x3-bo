@@ -80,7 +80,13 @@ The existing summary is replaced only after all six runs validate.
 4. Explain time, cache misses and prefetch accuracy; do not assume every workload benefits.
 5. Submit the completed report as CS2201_C_GN24_X3 in the format accepted by the course form.
 
-The report includes verified Linux kernel-only results from results/verified-lab/. It describes completed work, our code and the fact that no upstream simulator source changes were needed. The TA demonstration and official form submission remain group responsibilities; repository contents do not prove those steps have occurred. The supplied deadline is 8 November 2026, 11:59 PM (Asia/Kolkata). No report file format was specified in the announcement; export the Markdown report if the form requires another format.
+The report includes verified Linux kernel-only results from results/verified-lab/. It describes completed work, our code and the fact that no upstream simulator source changes were needed. The TA demonstration and official form submission remain group responsibilities; repository contents do not prove those steps have occurred.
+
+**Extended submission deadline:** 9 November 2026, 6:00 PM (Asia/Kolkata).
+
+**Submission form:** [Microsoft Forms](https://forms.cloud.microsoft/r/uDVedrY85b).
+
+**Coding report guidelines:** maximum 15 pages; any standard report format is acceptable, with IEEE format preferred. Include the work, implementation, methodology, experiments, results and relevant limitations. Export the Markdown report into the format accepted by the submission form and check its final page count.
 
 The separate reading assignment still requires both selected papers, slides, equal member participation, a 20–30 minute video at 720p or better in MP4/AVI/MOV, and a working Public/Unlisted YouTube link on the representative's account submitted through the form. Its filename is CS2201_R_GN24_<PaperID1>_<PaperID2>. No reading video/link or submission receipt has been verified here.
 
