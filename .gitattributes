@@ -4,5 +4,7 @@
 *.md text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
+*.pdf binary
+*.png binary
 # Preserve simulator-generated evidence byte-for-byte, including its whitespace.
 results/verified-lab/** -text -whitespace

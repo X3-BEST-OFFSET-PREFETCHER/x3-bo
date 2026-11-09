@@ -19,12 +19,13 @@
 #define ROI_END() ((void)0)
 #endif
 
-
 /* Reject empty strings, negative numbers and partially parsed arguments. */
-static int positive(const char *text, uint64_t *value) {
+static int positive(const char *text, uint64_t *value)
+{
     char *end;
 
-    if (!text[0] || text[0] == '-') {
+    if (!text[0] || text[0] == '-')
+    {
         return 0;
     }
 
@@ -34,8 +35,8 @@ static int positive(const char *text, uint64_t *value) {
     return !errno && !*end && *value > 0;
 }
 
-
-int main(int argc, char **argv) {
+int main(int argc, char **argv)
+{
     const char *mode = argc > 1 ? argv[1] : "seq";
     uint64_t mb = 16;
     uint64_t passes = 2;
@@ -47,25 +48,27 @@ int main(int argc, char **argv) {
          strcmp(mode, "random")) ||
         (argc > 2 && !positive(argv[2], &mb)) ||
         (argc > 3 && !positive(argv[3], &passes)) ||
-        mb > SIZE_MAX / 1048576) {
+        mb > SIZE_MAX / 1048576)
+    {
 
         fprintf(
             stderr,
-            "Usage: bench [seq|stride3|random] [positive MiB] [positive passes]\n"
-        );
+            "Usage: bench [seq|stride3|random] [positive MiB] [positive passes]\n");
         return 2;
     }
 
     size_t n = (size_t)mb * 1048576 / sizeof(uint64_t);
     uint64_t *a = malloc(n * sizeof(*a));
 
-    if (!a) {
+    if (!a)
+    {
         perror("malloc");
         return 1;
     }
 
     /* Initialize before timing. The cache and prefetcher keep this state. */
-    for (size_t i = 0; i < n; ++i) {
+    for (size_t i = 0; i < n; ++i)
+    {
         a[i] = i;
     }
 
@@ -74,24 +77,30 @@ int main(int argc, char **argv) {
 
     ROI_BEGIN();
 
-    for (uint64_t p = 0; p < passes; ++p) {
-        if (!strcmp(mode, "seq")) {
+    for (uint64_t p = 0; p < passes; ++p)
+    {
+        if (!strcmp(mode, "seq"))
+        {
             /* Read every word, in order. */
-            for (size_t i = 0; i < n; ++i) {
+            for (size_t i = 0; i < n; ++i)
+            {
                 sum += a[i];
             }
-
-        } else if (!strcmp(mode, "stride3")) {
+        }
+        else if (!strcmp(mode, "stride3"))
+        {
             /* 24 eight-byte words = 192 bytes = three cache lines. */
-            for (size_t i = 0; i < n; i += 24) {
+            for (size_t i = 0; i < n; i += 24)
+            {
                 sum += a[i];
             }
-
-        } else {
+        }
+        else
+        {
             /* Fixed seed and constants make both runs access the same words. */
-            for (size_t k = 0; k < n / 8; ++k) {
-                x = x * UINT64_C(6364136223846793005)
-                    + UINT64_C(1442695040888963407);
+            for (size_t k = 0; k < n / 8; ++k)
+            {
+                x = x * UINT64_C(6364136223846793005) + UINT64_C(1442695040888963407);
 
                 sum += a[(x >> 20) % n];
             }
